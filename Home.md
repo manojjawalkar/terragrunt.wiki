@@ -151,7 +151,25 @@ To initialize the versions variable we are using `read_terragrunt_config` built-
 
 The same file goes into the test environment so copy the terragrunt.hcl file in the test environment. Make sure your directory structure looks like the same as mine. 
 
-# Running the teragrunt commands
+# Running the terragrunt commands
 First we will provision the EC2 instance in the test environment. So cd to Test-env directory.
+`% terragrunt init`
 
+`Initializing the backend...`
+
+`Initializing provider plugins...`
+`- Reusing previous version of hashicorp/aws from the dependency lock file`
+`- Reusing previous version of hashicorp/local from the dependency lock file`
+`- Using previously-installed hashicorp/aws v5.22.0`
+`- Using previously-installed hashicorp/local v2.3.0`
+
+`Terraform has been successfully initialized!`
+
+`You may now begin working with Terraform. Try running "terraform plan" to see`
+`any changes that are required for your infrastructure. All Terraform commands`
+`should now work.`
+
+`If you ever set or change modules or backend configuration for Terraform,`
+`rerun this command to reinitialize your working directory. If you forget, other`
+`commands will detect it and remind you to do so if necessary.`
 
