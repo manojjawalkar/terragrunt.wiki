@@ -1,1 +1,1 @@
-All rights unreserved! 2023 ™️ 
+All rights unreserved. 2023 ™️ 
