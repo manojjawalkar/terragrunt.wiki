@@ -1,0 +1,72 @@
+# Terragrunt
+## Pin Provider version across multiple environments
+Part of keeping your configuration DRY you can manage all of your provider versions in one place.
+
+## What we are trying to solve
+Suppose you've production and testing environment and in both environments you are using aws provider plugin as shown below:
+
+    .
+    ├── Production-env
+    │   ├── aws_resource_prod.tf
+    │   ├── providers.tf
+    │   └── variables.tf
+    │   
+    └── Test-env
+        ├── aws_resource_test.tf
+        ├── providers.tf
+        └── variables.tf
+
+## Contents of aws_resource_prod.tf
+We want to provision an EC2 instance which should use certain AMI and the instance type. These values will be picked from the variables.tf file.
+
+    resource "aws_instance" "app_server" {
+        ami           = var.aws_ami
+        instance_type = var.aws_instance_type
+        
+        tags = {
+            Name = var.aws_ec2_tag
+        }
+    }
+
+## Contents of providers.tf
+Specifying aws region and the provider version to be used. Here we're pinning the aws version to `5.21.0` and region to Mumbai using `var.aws_region` variable
+
+    terraform {
+      required_providers {
+        aws = {
+          source = "hashicorp/aws"
+          version = "5.21.0"
+        }
+      }
+    }
+    
+    provider "aws" {
+      region = var.aws_region
+    } 
+
+## Contents of variables.tf file
+    variable "aws_region" {
+        	description = "Mumbai Region"
+        	type = string
+        	default = "ap-south-1"
+    }
+    
+    variable "aws_ami" {
+            default = "ami-05c0f5389589545b7"
+            type = string
+            description = "AMI Amazon Linux 2023 AMI"
+    }
+    
+    variable "aws_ec2_tag" {
+            description = "Name used to tag our EC2 instance"
+            type = string
+            default = "Production_Instance"
+    }
+    
+    variable "aws_instance_type" {
+            description = "Type of our EC2 instance for production environment"
+            type = string
+            default = "t2.large"
+    }
+
+We have same configuration under our test environment for `aws_resource_test` as `aws_resource_prod` and the `providers.tf` files. The only thing that changes is the `variables.tf` file under test environment which has test environment specific configurations. For example, instance type will be `t2.small` and the tag associated with the instance will be changed to `default = "Test_Instance"`
