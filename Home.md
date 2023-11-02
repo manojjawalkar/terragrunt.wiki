@@ -134,5 +134,5 @@ Here in the generate block we are using three arguments
 
 * `contents` - The contents of the file that we are going to generate.
 
-The contents argument has exactly the same contents that we had in our providers.tf earlier
+The contents argument has exactly the same contents that we had in our [providers.tf](https://github.com/manojjawalkar/terragrunt/wiki#contents-of-test-envproviderstf) earlier
 
