@@ -143,4 +143,9 @@ The contents argument has exactly the same contents that we had in our [provider
     	versions = read_terragrunt_config(find_in_parent_folders("providers.hcl"))
     }
 
+    generate = local.versions.generate
+
+Here we used the terragrunt [locals](The locals block is used to define aliases for Terragrunt expressions that can be referenced within the configuration.) block. This block is used to define aliases for terragrunt expressions that can be referenced within the configuration. In our example, we are using versions as a local variable then we are using it in generate.
+To initialize the versions variable we are using `read_terragrunt_config` built-in function which parses the terragrunt config at the given path and serializes the result into a map that can be used to reference the values of the parsed config. For example, `read_terragrunt_config("/path/to/some/file")` 
+
 
