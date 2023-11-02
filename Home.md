@@ -149,6 +149,9 @@ Here we used the terragrunt [locals](The locals block is used to define aliases 
 
 To initialize the versions variable we are using `read_terragrunt_config` built-in function which parses the terragrunt config at the given path and serializes the result into a map that can be used to reference the values of the parsed config. For example, we can use it as `read_terragrunt_config("/path/to/some/file")`. In our case we are generating the path using another built-in terragrunt function called `find_in_parent_folders()` which searches up the directory tree from the current terragrunt.hcl file and returns the absolute path to the first terragrunt.hcl in a parent folder or exit with an error if no such file is found.
 
-Now in the test environment copy the terragrunt.hcl file.
+The same file goes into the test environment so copy the terragrunt.hcl file in the test environment. Make sure your directory structure looks like the same as mine. 
+
+# Running the teragrunt commands
+First we will provision the EC2 instance in the test environment. So cd to Test-env directory.
 
 
