@@ -156,6 +156,9 @@ To initialize the versions variable we are using `read_terragrunt_config` built-
 The same file goes into the test environment so copy the terragrunt.hcl file in the test environment. Make sure your directory structure looks like the same as mine. 
 
 # Running the terragrunt commands
+
+## terragrunt init
+
 First we will provision the EC2 instance in the test environment.
 
 So cd to Test-env directory and run terragrunt init. 
@@ -167,11 +170,14 @@ In the above snippet we can see terraform is trying to find the `v5.23.0` versio
 
 ***
 
+## terragrunt plan
+
 Now we will run `terragrunt plan`
 
 <img width="539" alt="image" src="https://github.com/manojjawalkar/terragrunt/assets/13977043/60189c4c-a98a-4442-940c-91219a8a4a15">
 
 ***
+## terragrunt apply
 
 If the plan did not throw any errors we can run `terragrunt apply` to actually provision the EC2 instance on AWS cloud
 
