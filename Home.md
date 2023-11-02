@@ -16,7 +16,7 @@ Suppose you've production and testing environment and in both environments you a
         ├── providers.tf
         └── variables.tf
 
-## Contents of aws_resource_prod.tf
+## Contents of Production-env/aws_resource_prod.tf
 We want to provision an EC2 instance which should use certain AMI and the instance type. These values will be picked from the variables.tf file.
 
     resource "aws_instance" "app_server" {
@@ -60,6 +60,7 @@ Specifying aws region and the provider version to be used. Here we're pinning th
       region = var.aws_region
     } 
 
+If you see the contents of Production-env/providers.tf and Test-env/providers.tf are exactly same. We're repeating our code twice. Also, the Production-env/aws_resource_prod.tf and Test-env/aws_resource_test.tf are same. The only thing that changes is the `variables.tf` file under test environment which has test environment specific configurations. For example, instance type will be `instance_type = t2.small` and `aws_region = ap-southeast-1` the tag associated with the instance will be changed to `default = "Test_Instance"`
 
 ## Contents of Production-env/variables.tf file
     variable "aws_region" {
@@ -86,4 +87,4 @@ Specifying aws region and the provider version to be used. Here we're pinning th
             default = "t2.large"
     }
 
-We have same configuration under our test environment for `aws_resource_test` as `aws_resource_prod` and the `providers.tf` files. The only thing that changes is the `variables.tf` file under test environment which has test environment specific configurations. For example, instance type will be `instance_type = t2.small` and `aws_region = ap-southeast-1` the tag associated with the instance will be changed to `default = "Test_Instance"`
+In order to make our configuration DRY and keeping the resource provider version pinned to a specific version we'll be using `Terragrunt`.
