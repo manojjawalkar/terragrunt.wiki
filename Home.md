@@ -88,3 +88,20 @@ If you see the contents of Production-env/providers.tf and Test-env/providers.tf
     }
 
 In order to make our configuration DRY and keeping the resource provider version pinned to a specific version we'll be using `Terragrunt`.
+
+# Making our config DRY using Terragrunt
+We need to make some changes in our directory structure. So our directory will look like 
+
+    .
+    ├── providers.hcl
+    ├── Production-env
+    │   ├── aws_resource_prod.tf
+    │   └── variables.tf
+    │   
+    └── Test-env
+        ├── aws_resource_test.tf
+        └── variables.tf
+
+
+
+
