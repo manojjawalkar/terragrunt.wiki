@@ -28,7 +28,7 @@ We want to provision an EC2 instance which should use certain AMI and the instan
         }
     }
 
-## Contents of providers.tf
+## Contents of Production-env/providers.tf
 Specifying aws region and the provider version to be used. Here we're pinning the aws version to `5.21.0` and region to Mumbai using `var.aws_region` variable
 
     terraform {
@@ -44,7 +44,24 @@ Specifying aws region and the provider version to be used. Here we're pinning th
       region = var.aws_region
     } 
 
-## Contents of variables.tf file
+## Contents of Test-env/providers.tf
+Specifying aws region and the provider version to be used. Here we're pinning the aws version to `5.21.0` and region to Singapore using `var.aws_region` variable
+
+    terraform {
+      required_providers {
+        aws = {
+          source = "hashicorp/aws"
+          version = "5.21.0"
+        }
+      }
+    }
+    
+    provider "aws" {
+      region = var.aws_region
+    } 
+
+
+## Contents of Production-env/variables.tf file
     variable "aws_region" {
         	description = "Mumbai Region"
         	type = string
@@ -69,4 +86,4 @@ Specifying aws region and the provider version to be used. Here we're pinning th
             default = "t2.large"
     }
 
-We have same configuration under our test environment for `aws_resource_test` as `aws_resource_prod` and the `providers.tf` files. The only thing that changes is the `variables.tf` file under test environment which has test environment specific configurations. For example, instance type will be `t2.small` and the tag associated with the instance will be changed to `default = "Test_Instance"`
+We have same configuration under our test environment for `aws_resource_test` as `aws_resource_prod` and the `providers.tf` files. The only thing that changes is the `variables.tf` file under test environment which has test environment specific configurations. For example, instance type will be `instance_type = t2.small` and `aws_region = ap-southeast-1` the tag associated with the instance will be changed to `default = "Test_Instance"`
