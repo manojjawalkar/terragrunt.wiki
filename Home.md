@@ -93,15 +93,15 @@ In order to make our configuration DRY and keeping the resource provider version
 We need to make some changes in our directory structure. So our directory will look like below.
 
     .
-    ├── providers.hcl  // we added this
+    ├── providers.hcl  
     ├── Production-env
     │   ├── aws_resource_prod.tf
-    |   ├── terragrunt.hcl  // we added this
+    |   ├── terragrunt.hcl  
     │   └── variables.tf
     │   
     └── Test-env
         ├── aws_resource_test.tf
-        ├── terragrunt.hcl  // we added this
+        ├── terragrunt.hcl  
         └── variables.tf
 
 Basically we've done two changes in our directory
@@ -137,4 +137,10 @@ Here in the generate block we are using three arguments
 * `contents` - The contents of the file that we are going to generate.
 
 The contents argument has exactly the same contents that we had in our [providers.tf](https://github.com/manojjawalkar/terragrunt/wiki#contents-of-test-envproviderstf) earlier
+
+## Contents of terragrunt.hcl file
+    locals{
+    	versions = read_terragrunt_config(find_in_parent_folders("providers.hcl"))
+    }
+
 
