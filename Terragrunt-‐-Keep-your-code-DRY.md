@@ -158,7 +158,7 @@ The same file goes into the test environment so copy the terragrunt.hcl file in 
 # Running the terragrunt commands
 First we will provision the EC2 instance in the test environment.
 
-So cd to Test-env directory and run terraform init. 
+So cd to Test-env directory and run terragrunt init. 
 
 NOTE: I am using alias tg for terragrunt. 
 
