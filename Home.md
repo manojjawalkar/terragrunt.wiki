@@ -115,10 +115,6 @@ We've removed the providers.tf files from both Production and Test environments 
               source = "hashicorp/aws"
               version = "5.22.0"
            }
-           local = {
-              source = "hashicorp/local"
-              version = "2.3.0"
-           }
           }
         }
         provider "aws" {
