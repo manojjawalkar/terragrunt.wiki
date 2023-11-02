@@ -123,7 +123,7 @@ So we've removed the providers.tf files from both Production and Test environmen
           required_providers {
            aws = {
               source = "hashicorp/aws"
-              version = "5.22.0"
+              version = "5.23.0"
            }
           }
         }
