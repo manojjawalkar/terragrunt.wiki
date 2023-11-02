@@ -160,15 +160,68 @@ NOTE: I am using alias tg for terragrunt.
 
 <img width="820" alt="image" src="https://github.com/manojjawalkar/terragrunt/assets/13977043/2b46c618-bc38-4f77-b3bd-2da41463a464">
 
+***
+
 Now we will run `terragrunt plan`
 
 <img width="539" alt="image" src="https://github.com/manojjawalkar/terragrunt/assets/13977043/60189c4c-a98a-4442-940c-91219a8a4a15">
+
+***
 
 If the plan did not throw any errors we can run `terragrunt apply` to actually provision the EC2 instance on AWS cloud
 
 NOTE: Some part of the `terragrunt apply` command is skipped as it will, most of the time, be similar to the `terragrunt plan` command. So the below snippet shows you the part after plan 
 
 <img width="758" alt="image" src="https://github.com/manojjawalkar/terragrunt/assets/13977043/df95531e-fc81-421a-bf71-b670a078a955">
+
+***
+EC2 instance running on the AWS
+<img width="972" alt="image" src="https://github.com/manojjawalkar/terragrunt/assets/13977043/bd933eb8-e391-45c6-90ff-4d058dacd63a">
+
+
+
+***
+
+# Destroying all the resources created 
+## Use command terragrunt destroy
+
+    manojjawalkar@Manojs-MacBook-Pro Test-env % tg destroy
+    aws_instance.test_server: Refreshing state... [id=i-0c63179c9d07709fd]
+    
+    Terraform used the selected providers to generate the following execution
+    plan. Resource actions are indicated with the following symbols:
+      - destroy
+    
+    Terraform will perform the following actions:
+    
+      # aws_instance.test_server will be destroyed
+      - resource "aws_instance" "test_server" {
+          - ami                                  = "ami-05c0f5389589545b7" -> null
+    <SKIPPED SOME PART>
+    .
+    .
+    .
+              - volume_type           = "gp3" -> null
+            }
+        }
+    
+    Plan: 0 to add, 0 to change, 1 to destroy.
+    
+    Do you really want to destroy all resources?
+      Terraform will destroy all your managed infrastructure, as shown above.
+      There is no undo. Only 'yes' will be accepted to confirm.
+    
+      Enter a value: yes
+    
+    aws_instance.test_server: Destroying... [id=i-0c63179c9d07709fd]
+    aws_instance.test_server: Still destroying... [id=i-0c63179c9d07709fd, 10s elapsed]
+    aws_instance.test_server: Still destroying... [id=i-0c63179c9d07709fd, 20s elapsed]
+    aws_instance.test_server: Still destroying... [id=i-0c63179c9d07709fd, 30s elapsed]
+    aws_instance.test_server: Destruction complete after 40s
+    
+    Destroy complete! Resources: 1 destroyed.
+
+
 
 
 
