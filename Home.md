@@ -102,6 +102,31 @@ We need to make some changes in our directory structure. So our directory will l
         ├── aws_resource_test.tf
         └── variables.tf
 
-We've removed the providers.tf files from both Production and Test environments and we created a single file called `providers.hcl` in our root directory. In this file we'll ask terragrunt to generate the provider.tf file and place them in the prod or test environment depending on where we run the command. We are using `[generate](https://terragrunt.gruntwork.io/docs/reference/config-blocks-and-attributes/#generate)` block  
+We've removed the providers.tf files from both Production and Test environments and we created a single file called `providers.hcl` in our root directory. In this file we'll ask terragrunt to generate the provider.tf file and place them in the prod or test environment depending on where we run the command. We are using terragrunt [generate](https://terragrunt.gruntwork.io/docs/reference/config-blocks-and-attributes/#generate) block. 
+
+## Contents of providers.hcl file
+    generate "providers" {
+      path      = "providers.tf"
+      if_exists = "overwrite_terragrunt"
+      contents  = <<EOF
+        terraform {
+          required_providers {
+           aws = {
+              source = "hashicorp/aws"
+              version = "5.22.0"
+           }
+           local = {
+              source = "hashicorp/local"
+              version = "2.3.0"
+           }
+          }
+        }
+        provider "aws" {
+        	region = var.aws_region
+        }
+        EOF
+    }
+
+
 
 
