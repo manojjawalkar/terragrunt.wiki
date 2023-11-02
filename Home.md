@@ -197,6 +197,7 @@ EC2 instance running on the AWS
       # aws_instance.test_server will be destroyed
       - resource "aws_instance" "test_server" {
           - ami                                  = "ami-05c0f5389589545b7" -> null
+    .
     <SKIPPED SOME PART>
     .
     .
