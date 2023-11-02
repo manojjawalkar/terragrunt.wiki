@@ -232,7 +232,7 @@ EC2 instance running on the AWS
 ***
 
 # Destroying all the resources created 
-## Use command terragrunt destroy
+## terragrunt destroy
 
     manojjawalkar@Manojs-MacBook-Pro Test-env % tg destroy
     aws_instance.test_server: Refreshing state... [id=i-0c63179c9d07709fd]
