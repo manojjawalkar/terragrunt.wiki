@@ -17,7 +17,7 @@ Suppose you've production and testing environment and in both environments you a
         ├── providers.tf
         └── variables.tf
 
-Now to keep your configuration DRY, you can manage all of your provider versions in one place. Currently you have same code under Production and Test environments for AWS provider version and for EC2 instance resource
+Now to keep your configuration DRY, you can manage all of your provider versions in one place. Currently we have same code under Production and Test environments for AWS provider version and for EC2 instance resource
 
 ## Contents of Production-env/aws_resource_prod.tf
 We want to provision an EC2 instance which should use certain AMI and the instance type. These values will be picked from the variables.tf file.
