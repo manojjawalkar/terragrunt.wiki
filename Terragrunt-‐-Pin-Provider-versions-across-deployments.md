@@ -1,7 +1,7 @@
 # Keep your code DRY
 
 ## Pre-requisite
-This tutorial assumes that you've AWS account and aws cli set up on local machine. So the authentication part with AWS is taken care automatically by reading your `~/.aws/config` directory
+This tutorial assumes that you've AWS account and aws cli set up on local machine. So the authentication part with AWS is taken care automatically by reading your `~/.aws/credentials` directory
 
 ## What we are trying to solve
 Suppose you've production and testing environment and in both environments you are using aws provider plugin as shown below:
