@@ -93,16 +93,22 @@ In order to make our configuration DRY and keeping the resource provider version
 We need to make some changes in our directory structure. So our directory will look like below.
 
     .
-    ├── providers.hcl
+    ├── providers.hcl  // we added this
     ├── Production-env
     │   ├── aws_resource_prod.tf
+    |   ├── terragrunt.hcl  // we added this
     │   └── variables.tf
     │   
     └── Test-env
         ├── aws_resource_test.tf
+        ├── terragrunt.hcl  // we added this
         └── variables.tf
 
-We've removed the providers.tf files from both Production and Test environments and we created a single file called `providers.hcl` in our root directory. In this file we'll ask terragrunt to generate the provider.tf file and place them in the prod or test environment depending on where we run the command. We are using terragrunt [generate](https://terragrunt.gruntwork.io/docs/reference/config-blocks-and-attributes/#generate) block. 
+Basically we've done two changes in our directory
+1. Deleted the providers.tf files from both the environments
+2. Created terragrunt.hcl file under both prod and test environments
+
+So we've removed the providers.tf files from both Production and Test environments and we created a single file called `providers.hcl` in our root directory. In this file we'll ask terragrunt to generate the provider.tf file and place them in the prod or test environment depending on where we run the command. We are using terragrunt [generate](https://terragrunt.gruntwork.io/docs/reference/config-blocks-and-attributes/#generate) block. 
 
 ## Contents of providers.hcl file
     generate "providers" {
