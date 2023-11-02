@@ -1,4 +1,4 @@
-# Keep your code DRY
+# Pin Provider versions across deployments
 
 ## Pre-requisite
 This tutorial assumes that you've AWS account and aws cli set up on local machine. So the authentication part with AWS is taken care automatically by reading your `~/.aws/credentials` directory
