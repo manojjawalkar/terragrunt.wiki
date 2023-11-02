@@ -146,6 +146,9 @@ The contents argument has exactly the same contents that we had in our [provider
     generate = local.versions.generate
 
 Here we used the terragrunt [locals](The locals block is used to define aliases for Terragrunt expressions that can be referenced within the configuration.) block. This block is used to define aliases for terragrunt expressions that can be referenced within the configuration. In our example, we are using versions as a local variable then we are using it in generate.
-To initialize the versions variable we are using `read_terragrunt_config` built-in function which parses the terragrunt config at the given path and serializes the result into a map that can be used to reference the values of the parsed config. For example, `read_terragrunt_config("/path/to/some/file")` 
+
+To initialize the versions variable we are using `read_terragrunt_config` built-in function which parses the terragrunt config at the given path and serializes the result into a map that can be used to reference the values of the parsed config. For example, we can use it as `read_terragrunt_config("/path/to/some/file")`. In our case we are generating the path using another built-in terragrunt function called `find_in_parent_folders()` which searches up the directory tree from the current terragrunt.hcl file and returns the absolute path to the first terragrunt.hcl in a parent folder or exit with an error if no such file is found.
+
+Now in the test environment copy the terragrunt.hcl file.
 
 
