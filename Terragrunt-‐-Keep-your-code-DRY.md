@@ -112,7 +112,7 @@ Basically we've done three changes in our directory
 2. Created `terragrunt.hcl` file under both the environments.
 3. Created a `providers.hcl` file in the root (parent directory for both Prod and Test) directory
 
-So we've removed the providers.tf files from both Production and Test environments and we created a single file called `providers.hcl` in our root directory. In this file we'll ask terragrunt to generate the provider.tf file and place them in the prod or test environment depending on where we run the command. We are using terragrunt [generate](https://terragrunt.gruntwork.io/docs/reference/config-blocks-and-attributes/#generate) block. 
+So we've removed the providers.tf files from both Production and Test environments and we created a single file called `providers.hcl` in our root directory. In this file we'll ask terragrunt to generate the provider.tf file and place them in the prod or test environment depending on where we run the command. Fir this we are using terragrunt [generate](https://terragrunt.gruntwork.io/docs/reference/config-blocks-and-attributes/#generate) block. 
 
 ## Contents of providers.hcl file
     generate "providers" {
