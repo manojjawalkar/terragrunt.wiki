@@ -152,24 +152,24 @@ To initialize the versions variable we are using `read_terragrunt_config` built-
 The same file goes into the test environment so copy the terragrunt.hcl file in the test environment. Make sure your directory structure looks like the same as mine. 
 
 # Running the terragrunt commands
-First we will provision the EC2 instance in the test environment. So cd to Test-env directory.
-`% terragrunt init`
+First we will provision the EC2 instance in the test environment.
 
-`Initializing the backend...`
+So cd to Test-env directory and run terraform init. 
 
-`Initializing provider plugins...`
-`- Reusing previous version of hashicorp/aws from the dependency lock file`
-`- Reusing previous version of hashicorp/local from the dependency lock file`
-`- Using previously-installed hashicorp/aws v5.22.0`
-`- Using previously-installed hashicorp/local v2.3.0`
+NOTE: I am using alias tg for terragrunt. 
 
-`Terraform has been successfully initialized!`
+<img width="820" alt="image" src="https://github.com/manojjawalkar/terragrunt/assets/13977043/2b46c618-bc38-4f77-b3bd-2da41463a464">
 
-`You may now begin working with Terraform. Try running "terraform plan" to see`
-`any changes that are required for your infrastructure. All Terraform commands`
-`should now work.`
+Now we will run `terragrunt plan`
 
-`If you ever set or change modules or backend configuration for Terraform,`
-`rerun this command to reinitialize your working directory. If you forget, other`
-`commands will detect it and remind you to do so if necessary.`
+<img width="539" alt="image" src="https://github.com/manojjawalkar/terragrunt/assets/13977043/60189c4c-a98a-4442-940c-91219a8a4a15">
+
+If the plan did not throw any errors we can run `terragrunt apply` to actually provision the EC2 instance on AWS cloud
+
+NOTE: Some part of the `terragrunt apply` command is skipped as it will, most of the time, be similar to the `terragrunt plan` command. So the below snippet shows you the part after plan 
+
+<img width="758" alt="image" src="https://github.com/manojjawalkar/terragrunt/assets/13977043/df95531e-fc81-421a-bf71-b670a078a955">
+
+
+
 
