@@ -4,6 +4,10 @@
 This tutorial assumes Terraform and Terragrunt is installed and that you've an AWS account and aws cli set up on local machine. So the authentication part with AWS is taken care automatically by reading your `~/.aws/credentials` directory
 
 ## What we are trying to solve
+We are trying tosolve two issues here
+1. Reducing redundant code
+2. Provider version consistency
+
 Suppose you've production and testing environment and in both environments you are using aws provider plugin as shown below:
 
     .
@@ -17,7 +21,7 @@ Suppose you've production and testing environment and in both environments you a
         ├── providers.tf
         └── variables.tf
 
-Now to keep your configuration DRY, you can manage all of your provider versions in one place. Currently we have same code under Production and Test environments for AWS provider version and for EC2 instance resource
+Now to keep your configuration DRY, you can manage all of your provider versions in one place. Currently we have same code under Production and Test environments for `providers.tf` file and for `aws_resource_*.tf`
 
 ## Contents of Production-env/aws_resource_prod.tf
 We want to provision an EC2 instance which should use certain AMI and the instance type. These values will be picked from the `variables.tf` file.
@@ -90,7 +94,7 @@ If you see the contents of Production-env/providers.tf and Test-env/providers.tf
             default = "t2.large"
     }
 
-In order to make our configuration DRY and keeping the resource provider version pinned to a specific version we'll be using `Terragrunt`.
+In order to make our configuration DRY and keeping the resource provider version pinned to a specific version we'll be using `Terragrunt`. The second issue of maksing sure the provider version is consistent across all your deployment will be resolved as part of DRY. 
 
 # Making our config DRY using Terragrunt
 We need to make some changes in our directory structure. So our directory will look like below.
