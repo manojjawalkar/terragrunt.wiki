@@ -1,7 +1,7 @@
 # Pin Provider versions across deployments
 
 ## Pre-requisite
-This tutorial assumes Terraform and terragrunt is installed and that you've an AWS account and aws cli set up on local machine. So the authentication part with AWS is taken care automatically by reading your `~/.aws/credentials` directory
+This tutorial assumes Terraform and Terragrunt is installed and that you've an AWS account and aws cli set up on local machine. So the authentication part with AWS is taken care automatically by reading your `~/.aws/credentials` directory
 
 ## What we are trying to solve
 Suppose you've production and testing environment and in both environments you are using aws provider plugin as shown below:
