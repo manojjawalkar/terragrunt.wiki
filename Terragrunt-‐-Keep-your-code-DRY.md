@@ -1,4 +1,4 @@
-# Pin Provider versions across deployments
+# Keep provider versions consistent across deployments
 
 ## Pre-requisite
 This tutorial assumes Terraform and Terragrunt is installed and that you've an AWS account and aws cli set up on local machine. So the authentication part with AWS is taken care automatically by reading your `~/.aws/credentials` directory
