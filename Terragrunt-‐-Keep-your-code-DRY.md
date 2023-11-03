@@ -166,6 +166,7 @@ So cd to Test-env directory and run terragrunt init.
 NOTE: I am using alias tg for terragrunt. 
 
 <img width="820" alt="image" src="https://github.com/manojjawalkar/terragrunt/assets/13977043/2b46c618-bc38-4f77-b3bd-2da41463a464">
+
 In the above snippet we can see terraform is trying to find the `v5.23.0` version of AWS which is what we used in `providers.hcl` file. Same version will be used irrespective of the environments you are in. So if you switch to the prod environment and initialize terraform, it will download the same version of AWS provider. This way we can make sure that the version is consistent across all your deployments. Also the version won't change in future because terraform has locked that version. 
 
 ***
