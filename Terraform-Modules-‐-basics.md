@@ -105,6 +105,7 @@ resource "aws_instance" "demo_instance" {
 Now if we run the plan under Dev/ directory, it should pass.
 
 ## Output of terraform plan
+
 ```
 % terraform plan
 
