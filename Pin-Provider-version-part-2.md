@@ -8,6 +8,8 @@ We are trying tosolve two issues here
 1. Reducing redundant code
 2. Provider version consistency
 
+Refer to [part 1](https://github.com/manojjawalkar/terragrunt/wiki/Setting-terraform-provider-version-using-a-config-file) of this series if you want to just pin the provider version
+
 Suppose you've production and testing environment and in both environments you are using aws provider plugin as shown below:
 
     .
