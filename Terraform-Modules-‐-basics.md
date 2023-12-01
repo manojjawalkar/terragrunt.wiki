@@ -102,7 +102,7 @@ resource "aws_instance" "demo_instance" {
 }
 ```
 
-Now if we run the plan under Dev/ directory, it should pass.
+Now if we run the plan under Dev/ directory, it should pass and notice the vaule of instance_type it should be t2.medium
 
 ## Output of terraform plan
 
