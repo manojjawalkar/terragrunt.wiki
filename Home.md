@@ -1,2 +1,2 @@
 # 1. [Setting terraform provider version using a config file](https://github.com/manojjawalkar/terragrunt/wiki/Setting-terraform-provider-version-using-a-config-file)
-# 2. [Pin Provider version part 2](https://github.com/manojjawalkar/terragrunt/wiki#2-pin-provider-version-part-2)
+# 2. [Pin Provider version part 2](https://github.com/manojjawalkar/terragrunt/wiki/Terragrunt-%E2%80%90-Keep-your-code-DRY)
