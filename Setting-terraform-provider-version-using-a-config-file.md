@@ -1,5 +1,5 @@
 # Pin Provider version part 1
-This article shows a way to pin the provider versions (refer [Part 2 - managing multipole environments](https://github.com/manojjawalkar/terragrunt/wiki/Terragrunt-%E2%80%90-Keep-your-code-DRY) if you have multiple environments). In this article, we will see how to use a config file which can be used to set the provider versin along with few other provider specific configurations like aws region.
+This article shows a way to pin the provider versions (refer [Part 2 - managing multiple environments](https://github.com/manojjawalkar/terragrunt/wiki/Terragrunt-%E2%80%90-Keep-your-code-DRY) if you have multiple environments). In this article, we will see how to use a config file which can be used to set the provider versin along with few other provider specific configurations like aws region.
 
 ## Directory Structure
 
